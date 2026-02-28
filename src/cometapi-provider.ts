@@ -2,15 +2,15 @@ import {
   OpenAICompatibleChatLanguageModel,
   OpenAICompatibleEmbeddingModel,
   OpenAICompatibleImageModel,
-} from '@ai-sdk/openai-compatible';
+} from "@ai-sdk/openai-compatible";
 import type {
   EmbeddingModelV2,
   ImageModelV2,
   LanguageModelV2,
   ProviderV2,
-} from '@ai-sdk/provider';
-import { loadApiKey, withoutTrailingSlash } from '@ai-sdk/provider-utils';
-import type { FetchFunction } from '@ai-sdk/provider-utils';
+} from "@ai-sdk/provider";
+import { loadApiKey, withoutTrailingSlash } from "@ai-sdk/provider-utils";
+import type { FetchFunction } from "@ai-sdk/provider-utils";
 
 export interface CometAPIProviderSettings {
   /**
@@ -48,14 +48,14 @@ export function createCometAPI(
   options: CometAPIProviderSettings = {},
 ): CometAPIProvider {
   const baseURL = withoutTrailingSlash(
-    options.baseURL ?? 'https://api.cometapi.com/v1',
+    options.baseURL ?? "https://api.cometapi.com/v1",
   );
 
   const getHeaders = () => ({
     Authorization: `Bearer ${loadApiKey({
       apiKey: options.apiKey,
-      environmentVariableName: 'COMETAPI_KEY',
-      description: 'CometAPI API key',
+      environmentVariableName: "COMETAPI_KEY",
+      description: "CometAPI API key",
     })}`,
     ...options.headers,
   });
@@ -68,13 +68,13 @@ export function createCometAPI(
   });
 
   const createChatModel = (modelId: string) =>
-    new OpenAICompatibleChatLanguageModel(modelId, getCommonConfig('chat'));
+    new OpenAICompatibleChatLanguageModel(modelId, getCommonConfig("chat"));
 
   const createEmbeddingModel = (modelId: string) =>
-    new OpenAICompatibleEmbeddingModel(modelId, getCommonConfig('embedding'));
+    new OpenAICompatibleEmbeddingModel(modelId, getCommonConfig("embedding"));
 
   const createImageModel = (modelId: string) =>
-    new OpenAICompatibleImageModel(modelId, getCommonConfig('image'));
+    new OpenAICompatibleImageModel(modelId, getCommonConfig("image"));
 
   const provider = (modelId: string) => createChatModel(modelId);
 
